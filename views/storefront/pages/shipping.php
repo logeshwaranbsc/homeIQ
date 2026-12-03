@@ -182,7 +182,7 @@ $sections = [
                   <h3>Registered Business Address</h3>
                   <address class="mb-0">
                     Net in Communication<br>
-                    A2, Xheran Nagar, GN Mills,<br>
+                    A2, Cheran Nagar, GN Mills,<br>
                     Coimbatore – 641029,<br>
                     Tamil Nadu, India.
                   </address>
