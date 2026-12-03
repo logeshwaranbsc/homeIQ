@@ -12,7 +12,7 @@ $settings = $settingsRepo->all();
   <div class="container">
     <div class="row g-4 mb-4 mb-md-5">
       <!-- Col 1: Brand Info with White Logo Badge -->
-      <div class="col-lg-4 col-md-6">
+      <div class="col-lg-3 col-md-6">
         <div class="mb-3">
           <div class="footer-brand-badge">
             <a href="<?= url('/') ?>" class="d-inline-block footer-brand-link" aria-label="HOMEIQ">
@@ -53,8 +53,18 @@ $settings = $settingsRepo->all();
         </ul>
       </div>
 
-      <!-- Col 4: Subscribe -->
-      <div class="col-lg-4 col-md-6">
+      <!-- Col 4: Policies -->
+      <div class="col-lg-2 col-md-6 col-6">
+        <h6>Policies</h6>
+        <ul class="list-unstyled d-flex flex-column gap-2 small">
+          <li><a href="<?= url('terms-and-conditions') ?>">Terms &amp; Conditions</a></li>
+          <li><a href="<?= url('shipping-and-delivery-policy') ?>">Shipping &amp; Delivery Policy</a></li>
+          <li><a href="<?= url('return-and-replacement-policy') ?>">Return &amp; Replacement Policy</a></li>
+        </ul>
+      </div>
+
+      <!-- Col 5: Subscribe -->
+      <div class="col-lg-3 col-md-6">
         <h6>Subscribe</h6>
         <p class="small text-muted mb-2">
           Get the latest offers and updates.
@@ -76,8 +86,6 @@ $settings = $settingsRepo->all();
       </div>
       <div class="d-flex align-items-center justify-content-center flex-wrap gap-2 mt-2 mt-md-0">
         <a href="<?= url('privacy-policy') ?>" class="small text-muted">Privacy Policy</a>
-        <span class="mx-1 text-muted">|</span>
-        <a href="<?= url('terms') ?>" class="small text-muted">Terms &amp; Conditions</a>
       </div>
     </div>
   </div>

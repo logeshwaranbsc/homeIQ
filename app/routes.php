@@ -125,9 +125,12 @@ $router->get('/faq', [PageController::class, 'faq']);
 $router->get('/contact', [PageController::class, 'contact']);
 $router->post('/contact', [PageController::class, 'submitContact'], [CsrfMiddleware::class]);
 $router->get('/shipping-policy', [PageController::class, 'shippingPolicy']);
+$router->get('/shipping-and-delivery-policy', [PageController::class, 'shippingPolicy']);
 $router->get('/returns-policy', [PageController::class, 'returnsPolicy']);
+$router->get('/return-and-replacement-policy', [PageController::class, 'returnsPolicy']);
 $router->get('/privacy-policy', [PageController::class, 'privacyPolicy']);
 $router->get('/terms', [PageController::class, 'terms']);
+$router->get('/terms-and-conditions', [PageController::class, 'terms']);
 
 // Product Warranty Registration
 $router->get('/warranty-registration', [WarrantyRegistrationController::class, 'index']);

@@ -120,7 +120,7 @@ class PageController
     public function returnsPolicy(): void
     {
         echo View::render('storefront/pages/returns', [
-            'title' => 'Return & Refund Policy | HOMEIQ',
+            'title' => 'Return & Replacement Policy | HOMEIQ',
         ]);
     }
 
