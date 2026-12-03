@@ -265,9 +265,24 @@ a:hover {
 .navbar-brand {
   display: inline-flex;
   align-items: center;
+  gap: 8px;
   padding-top: 0;
   padding-bottom: 0;
   text-decoration: none;
+}
+
+.navbar-brand .brand-logo-icon,
+.brand-logo-icon {
+  height: 28px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.navbar-brand:hover .brand-logo-icon {
+  opacity: 0.95;
+  transform: scale(1.02);
 }
 
 .navbar-brand .brand-logo-img,
@@ -4223,6 +4238,10 @@ video {
     max-width: 125px !important;
   }
 
+  .brand-logo-icon {
+    height: 24px !important;
+  }
+
   .mobile-header-btn {
     padding: 0 !important;
     width: 36px !important;
@@ -5170,6 +5189,10 @@ video {
   .brand-logo-img {
     height: 20px !important;
     max-width: 105px !important;
+  }
+
+  .brand-logo-icon {
+    height: 21px !important;
   }
 
   .mobile-header-btn {
@@ -8664,6 +8687,10 @@ body[data-page="cart"] .btn-drawer-view-cart {
     max-width: 125px !important;
     filter: brightness(0) !important;
     /* Turns white logo text into crisp black on white navbar */
+  }
+
+  .navbar-hiq .brand-logo-icon {
+    height: 25px !important;
   }
 
   .navbar-hiq .mobile-header-btn {

@@ -28,6 +28,7 @@ $isContact = str_starts_with($currentPath, '/contact');
 
     <!-- Brand Logo (Centered on mobile, left on desktop) -->
     <a class="navbar-brand me-lg-4" href="<?= url('/') ?>">
+      <img src="<?= asset('assets/images/logo-orange.png') ?>" alt="" class="brand-logo-icon">
       <img src="<?= asset('assets/images/homeiq-logo.png') ?>" alt="HOMEIQ" class="brand-logo-img">
     </a>
 
