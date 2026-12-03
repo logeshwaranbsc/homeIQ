@@ -7392,7 +7392,8 @@ body[data-page="cart"] .btn-drawer-view-cart {
 }
 
 .hiq-category-card:hover .hiq-cat-pill-name {
-  color: #FE6B25;
+  color: #000000;
+  text-shadow: none;
 }
 
 .hiq-cat-pill-arrow {
