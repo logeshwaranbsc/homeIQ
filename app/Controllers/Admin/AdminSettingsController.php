@@ -47,6 +47,8 @@ class AdminSettingsController
         $announcementsRaw = (string)$request->post('announcements', '');
         $announcements = array_values(array_filter(array_map('trim', explode("\n", str_replace("\r", "", $announcementsRaw)))));
 
+        $metaPixelId = preg_replace('/\D+/', '', trim((string)$request->post('meta_pixel_id', ''))) ?? '';
+
         $this->settingsRepo->save(array_merge($existing, [
             'store_name' => $storeName,
             'tagline' => $tagline,
@@ -58,6 +60,7 @@ class AdminSettingsController
             'enable_cod' => $enableCod,
             'announcement_bar_enabled' => $announcementBarEnabled,
             'announcements' => $announcements,
+            'meta_pixel_id' => $metaPixelId,
         ]));
 
         $admin = auth_admin();

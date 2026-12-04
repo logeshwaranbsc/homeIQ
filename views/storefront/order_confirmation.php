@@ -19,6 +19,9 @@ declare(strict_types=1);
           <span class="text-muted small">Order Reference:</span>
           <strong class="text-dark fs-6"><?= e($order['order_number']) ?></strong>
         </div>
+        <p class="text-muted small mt-3 mb-0">
+          Redirecting to home page in <strong id="redirectCountdown">5</strong> seconds...
+        </p>
       </div>
 
       <!-- Order Details Card -->
@@ -114,4 +117,28 @@ declare(strict_types=1);
     </div>
   </div>
 </div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  if (typeof fbq === 'function') {
+    fbq('track', 'Purchase', {
+      value: <?= json_encode((float)($order['total_amount'] ?? 0)) ?>,
+      currency: 'INR'
+    });
+  }
+
+  var seconds = 5;
+  var countdownEl = document.getElementById('redirectCountdown');
+  var timer = setInterval(function () {
+    seconds -= 1;
+    if (countdownEl && seconds >= 0) {
+      countdownEl.textContent = String(seconds);
+    }
+    if (seconds <= 0) {
+      clearInterval(timer);
+      window.location.href = <?= json_encode(url('/')) ?>;
+    }
+  }, 1000);
+});
+</script>
 

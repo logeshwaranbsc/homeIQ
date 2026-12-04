@@ -97,6 +97,15 @@ $announcementsText = is_array($settings['announcements'] ?? null) ? implode("\n"
               <label class="form-check-label fw-bold" for="enableCodCheck">Enable Cash on Delivery (COD)</label>
             </div>
           </div>
+
+          <div class="card border-0 shadow-sm rounded-4 p-4 mb-4">
+            <h6 class="fw-bold mb-3 border-bottom pb-2">Meta Pixel</h6>
+            <div class="mb-0">
+              <label class="form-label" for="metaPixelIdInput">Pixel ID</label>
+              <input type="text" id="metaPixelIdInput" name="meta_pixel_id" inputmode="numeric" pattern="[0-9]*" class="form-control" value="<?= e($settings['meta_pixel_id'] ?? '') ?>" placeholder="e.g. 123456789012345">
+              <small class="text-muted">Enter the numeric ID from Meta Events Manager. Clear the field and save to disable tracking.</small>
+            </div>
+          </div>
         </div>
       </div>
     </div>
