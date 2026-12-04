@@ -102,16 +102,6 @@ if (!function_exists('isActiveAdmin')) {
       </a>
     </li>
     <li>
-      <a href="<?= url('admin/settings#tab-about-hero') ?>" class="sidebar-link">
-        <i class="bi bi-info-circle"></i> About Page Hero
-      </a>
-    </li>
-    <li>
-      <a href="<?= url('admin/settings#tab-promo') ?>" class="sidebar-link">
-        <i class="bi bi-tag-fill"></i> Promo Banner
-      </a>
-    </li>
-    <li>
       <a href="<?= url('admin/coupons') ?>" class="sidebar-link <?= isActiveAdmin('/admin/coupons', $currentPath) ?>">
         <i class="bi bi-ticket-perforated"></i> Coupons
       </a>
@@ -175,3 +165,29 @@ if (!function_exists('isActiveAdmin')) {
     </a>
   </div>
 </aside>
+<script>
+(function () {
+  var menu = document.querySelector('.admin-sidebar .sidebar-menu');
+  if (!menu) return;
+
+  var saved = sessionStorage.getItem('hiq_admin_sidebar_scroll');
+  if (saved !== null) {
+    menu.scrollTop = parseInt(saved, 10) || 0;
+  }
+
+  var active = menu.querySelector('.sidebar-link.active');
+  if (active) {
+    var menuRect = menu.getBoundingClientRect();
+    var linkRect = active.getBoundingClientRect();
+    if (linkRect.top < menuRect.top || linkRect.bottom > menuRect.bottom) {
+      active.scrollIntoView({ block: 'center', behavior: 'auto' });
+    }
+  }
+
+  menu.addEventListener('click', function (e) {
+    if (e.target.closest('.sidebar-link')) {
+      sessionStorage.setItem('hiq_admin_sidebar_scroll', String(menu.scrollTop));
+    }
+  });
+})();
+</script>
