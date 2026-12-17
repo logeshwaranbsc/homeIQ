@@ -8,7 +8,9 @@ use App\Core\View;
 use App\Core\Session;
 use App\Services\CartService;
 use App\Services\OrderService;
+use App\Services\PaymentService;
 use App\Repositories\OrderRepository;
+use App\Repositories\SettingsRepository;
 
 class CheckoutController
 {
@@ -42,11 +44,14 @@ class CheckoutController
         $sessionCustomer = auth_customer();
         $customerRepo = new \App\Repositories\CustomerRepository();
         $customer = $customerRepo->find($sessionCustomer['id']) ?: $sessionCustomer;
+        $settings = (new SettingsRepository())->all();
 
         echo View::render('storefront/checkout', [
             'title' => 'Checkout | HOMEIQ Secure Ordering',
             'cart' => $cart,
             'customer' => $customer,
+            'enableCod' => (bool)($settings['enable_cod'] ?? true),
+            'enableOnline' => (bool)($settings['enable_online_payment'] ?? true),
         ]);
     }
 
@@ -104,6 +109,14 @@ class CheckoutController
             redirect('checkout');
         }
 
+        $settings = (new SettingsRepository())->all();
+        $enableCod = (bool)($settings['enable_cod'] ?? true);
+        $enableOnline = (bool)($settings['enable_online_payment'] ?? true);
+        if (($paymentMethod === 'cod' && !$enableCod) || ($paymentMethod === 'online' && !$enableOnline)) {
+            flash('error', 'The selected payment method is currently unavailable.');
+            redirect('checkout');
+        }
+
         $customer = auth_customer();
         $sessionCustomer = auth_customer();
         $customerRepo = new \App\Repositories\CustomerRepository();
@@ -149,8 +162,41 @@ class CheckoutController
 
         $order = $orderResult['order'];
 
-        // If online payment simulation/gateway
+        // If online payment is selected
         if ($paymentMethod === 'online') {
+            $gateway = (string)($settings['payment_gateway'] ?? 'razorpay');
+            $keyId = trim((string)($settings['payment_key_id'] ?? ''));
+            $keySecret = trim((string)($settings['payment_key_secret'] ?? ''));
+
+            if ($gateway === 'razorpay' && $keyId !== '' && $keySecret !== '') {
+                $paymentService = new PaymentService();
+                $rpResult = $paymentService->createRazorpayOrder($order, $keyId, $keySecret);
+
+                if (!$rpResult['success']) {
+                    $this->orderService->updateStatus($order['id'], 'Cancelled', $rpResult['error'] ?? 'Razorpay initialization failed.', 'System');
+                    flash('error', 'Unable to initiate Razorpay payment: ' . ($rpResult['error'] ?? 'Please try again.'));
+                    redirect('checkout');
+                    return;
+                }
+
+                $rpOrder = $rpResult['razorpay_order'];
+                Session::set('pending_razorpay_order', [
+                    'order_id' => $order['id'],
+                    'order_number' => $order['order_number'],
+                    'razorpay_order_id' => $rpOrder['id'],
+                ]);
+
+                echo View::render('storefront/razorpay_checkout', [
+                    'title' => 'Complete Payment | HOMEIQ',
+                    'order' => $order,
+                    'razorpayOrder' => $rpOrder,
+                    'razorpayKeyId' => $keyId,
+                    'storeName' => (string)($settings['store_name'] ?? 'HOMEIQ'),
+                ]);
+                return;
+            }
+
+            // Fallback simulation when gateway credentials are not configured
             $paymentRef = 'SIM-PAY-' . strtoupper(bin2hex(random_bytes(4)));
             $this->orderService->updatePaymentStatus($order['id'], 'Paid', $paymentRef, 'Payment Gateway');
             $this->orderService->updateStatus($order['id'], 'Confirmed', 'Payment verified online.', 'Payment Gateway');
@@ -160,6 +206,43 @@ class CheckoutController
         $this->cartService->clear();
 
         // Redirect to order confirmation
+        Session::set('last_order_number', $order['order_number']);
+        redirect('order/confirmation/' . $order['order_number']);
+    }
+
+    public function verifyRazorpay(Request $request): void
+    {
+        $orderNumber = trim((string)$request->post('order_number', ''));
+        $razorpayPaymentId = trim((string)$request->post('razorpay_payment_id', ''));
+        $razorpayOrderId = trim((string)$request->post('razorpay_order_id', ''));
+        $razorpaySignature = trim((string)$request->post('razorpay_signature', ''));
+
+        $order = $this->orderRepo->findByOrderNumber($orderNumber);
+        if (!$order) {
+            flash('error', 'Order not found for payment verification.');
+            redirect('checkout');
+            return;
+        }
+
+        $paymentService = new PaymentService();
+        $verification = $paymentService->verifyPayment('razorpay', [
+            'payment_id' => $razorpayPaymentId,
+            'order_id' => $razorpayOrderId,
+            'signature' => $razorpaySignature,
+        ]);
+
+        if (empty($verification['verified'])) {
+            $this->orderService->updatePaymentStatus($order['id'], 'Failed', $razorpayPaymentId ?: null, 'Razorpay');
+            flash('error', $verification['error'] ?? 'Razorpay payment verification failed. Please try again.');
+            redirect('checkout');
+            return;
+        }
+
+        $this->orderService->updatePaymentStatus($order['id'], 'Paid', $verification['reference'], 'Razorpay');
+        $this->orderService->updateStatus($order['id'], 'Confirmed', 'Razorpay payment verified.', 'Razorpay');
+        Session::remove('pending_razorpay_order');
+        $this->cartService->clear();
+
         Session::set('last_order_number', $order['order_number']);
         redirect('order/confirmation/' . $order['order_number']);
     }

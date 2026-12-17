@@ -71,6 +71,7 @@ $router->get('/api/cart/count', [CartController::class, 'count']);
 // Checkout & Orders (Protected — Customer Sign-In Required)
 $router->get('/checkout', [CheckoutController::class, 'index'], [AuthMiddleware::class]);
 $router->post('/checkout/process', [CheckoutController::class, 'process'], [AuthMiddleware::class, CsrfMiddleware::class]);
+$router->post('/checkout/razorpay/verify', [CheckoutController::class, 'verifyRazorpay'], [AuthMiddleware::class, CsrfMiddleware::class]);
 $router->get('/order/confirmation/{orderNumber}', [CheckoutController::class, 'confirmation']);
 $router->get('/order/invoice/{orderNumber}', [CheckoutController::class, 'invoice']);
 $router->get('/order-tracking', [TrackingController::class, 'index']);

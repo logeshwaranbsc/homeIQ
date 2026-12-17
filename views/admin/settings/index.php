@@ -28,6 +28,11 @@ $announcementsText = is_array($settings['announcements'] ?? null) ? implode("\n"
       </button>
     </li>
     <li class="nav-item" role="presentation">
+      <button class="nav-link fw-bold px-3 py-2" id="tab-payment-btn" data-bs-toggle="pill" data-bs-target="#tab-payment" type="button" role="tab">
+        <i class="bi bi-credit-card me-1 text-primary"></i> Payment Configuration
+      </button>
+    </li>
+    <li class="nav-item" role="presentation">
       <button class="nav-link fw-bold px-3 py-2" id="tab-ann-btn" data-bs-toggle="pill" data-bs-target="#tab-ann" type="button" role="tab">
         <i class="bi bi-megaphone me-1 text-primary"></i> Top Announcement Bar
       </button>
@@ -79,7 +84,7 @@ $announcementsText = is_array($settings['announcements'] ?? null) ? implode("\n"
           <div class="card border-0 shadow-sm rounded-4 p-4 mb-4">
             <h6 class="fw-bold mb-3 border-bottom pb-2">Shipping & Payment Rules</h6>
 
-            <div class="row g-3 mb-3">
+            <div class="row g-3 mb-0">
               <div class="col-md-6">
                 <label class="form-label">Free Shipping Minimum (₹) *</label>
                 <input type="number" step="0.01" name="free_shipping_min" class="form-control" required value="<?= e($settings['free_shipping_min'] ?? 5000) ?>">
@@ -91,11 +96,6 @@ $announcementsText = is_array($settings['announcements'] ?? null) ? implode("\n"
                 <small class="text-muted">Applied when cart is below threshold.</small>
               </div>
             </div>
-
-            <div class="form-check form-switch pt-2">
-              <input class="form-check-input" type="checkbox" name="enable_cod" value="1" id="enableCodCheck" <?= !empty($settings['enable_cod']) ? 'checked' : '' ?>>
-              <label class="form-check-label fw-bold" for="enableCodCheck">Enable Cash on Delivery (COD)</label>
-            </div>
           </div>
 
           <div class="card border-0 shadow-sm rounded-4 p-4 mb-4">
@@ -104,6 +104,93 @@ $announcementsText = is_array($settings['announcements'] ?? null) ? implode("\n"
               <label class="form-label" for="metaPixelIdInput">Pixel ID</label>
               <input type="text" id="metaPixelIdInput" name="meta_pixel_id" inputmode="numeric" pattern="[0-9]*" class="form-control" value="<?= e($settings['meta_pixel_id'] ?? '') ?>" placeholder="e.g. 123456789012345">
               <small class="text-muted">Enter the numeric ID from Meta Events Manager. Clear the field and save to disable tracking.</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- TAB: PAYMENT CONFIGURATION                 -->
+    <!-- ========================================== -->
+    <div class="tab-pane fade" id="tab-payment" role="tabpanel" aria-labelledby="tab-payment-btn">
+      <div class="row g-4">
+        <!-- Payment Methods Toggles -->
+        <div class="col-lg-5">
+          <div class="card border-0 shadow-sm rounded-4 p-4 mb-4">
+            <h6 class="fw-bold mb-3 border-bottom pb-2">Payment Methods</h6>
+
+            <div class="border rounded-3 p-3 mb-3">
+              <div class="form-check form-switch d-flex align-items-center justify-content-between ps-0 mb-1">
+                <label class="form-check-label fw-bold" for="enableOnlineCheck">Enable Online Payment</label>
+                <input class="form-check-input ms-auto" type="checkbox" name="enable_online_payment" value="1" id="enableOnlineCheck" <?= ($settings['enable_online_payment'] ?? true) ? 'checked' : '' ?>>
+              </div>
+              <small class="text-muted d-block">Allow customers to pay via UPI, Credit/Debit Cards, and NetBanking at checkout.</small>
+            </div>
+
+            <div class="border rounded-3 p-3 mb-0">
+              <div class="form-check form-switch d-flex align-items-center justify-content-between ps-0 mb-1">
+                <label class="form-check-label fw-bold" for="enableCodCheck">Enable Cash on Delivery (COD)</label>
+                <input class="form-check-input ms-auto" type="checkbox" name="enable_cod" value="1" id="enableCodCheck" <?= !empty($settings['enable_cod']) ? 'checked' : '' ?>>
+              </div>
+              <small class="text-muted d-block">Allow customers to pay in cash/UPI at the time of delivery.</small>
+            </div>
+          </div>
+        </div>
+
+        <!-- Gateway API Credentials -->
+        <div class="col-lg-7">
+          <div class="card border-0 shadow-sm rounded-4 p-4 mb-4">
+            <h6 class="fw-bold mb-3 border-bottom pb-2">Online Payment Gateway Credentials</h6>
+
+            <div class="row g-3 mb-3">
+              <div class="col-md-6">
+                <label class="form-label" for="paymentGatewaySelect">Payment Gateway</label>
+                <select id="paymentGatewaySelect" name="payment_gateway" class="form-select">
+                  <option value="razorpay" <?= ($settings['payment_gateway'] ?? 'razorpay') === 'razorpay' ? 'selected' : '' ?>>Razorpay</option>
+                  <option value="cashfree" <?= ($settings['payment_gateway'] ?? 'razorpay') === 'cashfree' ? 'selected' : '' ?>>Cashfree</option>
+                  <option value="stripe" <?= ($settings['payment_gateway'] ?? 'razorpay') === 'stripe' ? 'selected' : '' ?>>Stripe</option>
+                  <option value="custom" <?= ($settings['payment_gateway'] ?? 'razorpay') === 'custom' ? 'selected' : '' ?>>Other / Custom</option>
+                </select>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label" for="paymentModeSelect">Environment Mode</label>
+                <select id="paymentModeSelect" name="payment_mode" class="form-select">
+                  <option value="test" <?= ($settings['payment_mode'] ?? 'test') === 'test' ? 'selected' : '' ?>>Test / Sandbox</option>
+                  <option value="live" <?= ($settings['payment_mode'] ?? 'test') === 'live' ? 'selected' : '' ?>>Live / Production</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label" for="paymentKeyIdInput">API Key ID / Public Key</label>
+              <input type="text" id="paymentKeyIdInput" name="payment_key_id" class="form-control font-monospace" value="<?= e($settings['payment_key_id'] ?? '') ?>" placeholder="e.g. rzp_test_xxxxxxxxxxxx">
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label" for="paymentKeySecretInput">Secret Key / Key Secret</label>
+              <div class="input-group">
+                <input type="password" id="paymentKeySecretInput" name="payment_key_secret" class="form-control font-monospace" value="<?= e($settings['payment_key_secret'] ?? '') ?>" placeholder="Enter gateway secret key" autocomplete="new-password">
+                <button class="btn btn-outline-secondary" type="button" data-toggle-secret="paymentKeySecretInput" aria-label="Toggle secret visibility">
+                  <i class="bi bi-eye"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="row g-3 mb-0">
+              <div class="col-md-6">
+                <label class="form-label" for="paymentWebhookSecretInput">Webhook Secret</label>
+                <div class="input-group">
+                  <input type="password" id="paymentWebhookSecretInput" name="payment_webhook_secret" class="form-control font-monospace" value="<?= e($settings['payment_webhook_secret'] ?? '') ?>" placeholder="Enter webhook secret" autocomplete="new-password">
+                  <button class="btn btn-outline-secondary" type="button" data-toggle-secret="paymentWebhookSecretInput" aria-label="Toggle webhook secret visibility">
+                    <i class="bi bi-eye"></i>
+                  </button>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label" for="paymentMerchantIdInput">Merchant / App ID (Optional)</label>
+                <input type="text" id="paymentMerchantIdInput" name="payment_merchant_id" class="form-control font-monospace" value="<?= e($settings['payment_merchant_id'] ?? '') ?>" placeholder="Optional merchant ID">
+              </div>
             </div>
           </div>
         </div>
@@ -156,5 +243,19 @@ document.addEventListener('DOMContentLoaded', function() {
   }
   activateHashTab();
   window.addEventListener('hashchange', activateHashTab);
+
+  document.querySelectorAll('[data-toggle-secret]').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      const input = document.getElementById(this.getAttribute('data-toggle-secret'));
+      if (!input) return;
+      const isPassword = input.type === 'password';
+      input.type = isPassword ? 'text' : 'password';
+      const icon = this.querySelector('i');
+      if (icon) {
+        icon.classList.toggle('bi-eye', !isPassword);
+        icon.classList.toggle('bi-eye-slash', isPassword);
+      }
+    });
+  });
 });
 </script>

@@ -5524,5 +5524,239 @@
         "id": "log_701e88fe6b0a67d8",
         "created_at": "2026-11-28 11:04:16",
         "updated_at": "2026-11-28 11:04:16"
+    },
+    {
+        "action": "admin_login",
+        "user": "admin",
+        "details": "Logged in from ::1",
+        "ip": "::1",
+        "id": "log_6a0be6456b23738a",
+        "created_at": "2026-12-17 11:00:50",
+        "updated_at": "2026-12-17 11:00:50"
+    },
+    {
+        "action": "settings_updated",
+        "user": "admin",
+        "details": "Updated store identity, shipping, payment, and announcement bar settings",
+        "ip": "",
+        "id": "log_1e8723cb6b238355",
+        "created_at": "2026-12-17 12:08:13",
+        "updated_at": "2026-12-17 12:08:13"
+    },
+    {
+        "action": "password_reset_requested",
+        "user": "logeshwarans159@gmail.com",
+        "details": "Customer requested password reset link.",
+        "ip": "",
+        "id": "log_bff6fecd6b23835e",
+        "created_at": "2026-12-17 12:08:22",
+        "updated_at": "2026-12-17 12:08:22"
+    },
+    {
+        "action": "password_reset_completed",
+        "user": "logeshwarans159@gmail.com",
+        "details": "Customer successfully reset their password.",
+        "ip": "",
+        "id": "log_5533c2cd6b23837d",
+        "created_at": "2026-12-17 12:08:53",
+        "updated_at": "2026-12-17 12:08:53"
+    },
+    {
+        "action": "order_created",
+        "user": "logeshwarans159@gmail.com",
+        "details": "Placed Order HIQ-20261217-1744 for ₹ 14,499",
+        "ip": "",
+        "id": "log_620ec3426b23838b",
+        "created_at": "2026-12-17 12:09:07",
+        "updated_at": "2026-12-17 12:09:07"
+    },
+    {
+        "action": "payment_status_update",
+        "user": "Payment Gateway",
+        "details": "Order HIQ-20261217-1744 payment updated to Paid",
+        "ip": "",
+        "id": "log_a947f5296b23838b",
+        "created_at": "2026-12-17 12:09:07",
+        "updated_at": "2026-12-17 12:09:07"
+    },
+    {
+        "action": "order_status_update",
+        "user": "Payment Gateway",
+        "details": "Order HIQ-20261217-1744 status changed to Confirmed",
+        "ip": "",
+        "id": "log_35cf33406b23838b",
+        "created_at": "2026-12-17 12:09:07",
+        "updated_at": "2026-12-17 12:09:07"
+    },
+    {
+        "action": "order_created",
+        "user": "logeshwarans159@gmail.com",
+        "details": "Placed Order HIQ-20261217-74B3 for ₹ 14,499",
+        "ip": "",
+        "id": "log_1735510b6b2383a5",
+        "created_at": "2026-12-17 12:09:33",
+        "updated_at": "2026-12-17 12:09:33"
+    },
+    {
+        "action": "payment_status_update",
+        "user": "Payment Gateway",
+        "details": "Order HIQ-20261217-74B3 payment updated to Paid",
+        "ip": "",
+        "id": "log_ef73282b6b2383a5",
+        "created_at": "2026-12-17 12:09:33",
+        "updated_at": "2026-12-17 12:09:33"
+    },
+    {
+        "action": "order_status_update",
+        "user": "Payment Gateway",
+        "details": "Order HIQ-20261217-74B3 status changed to Confirmed",
+        "ip": "",
+        "id": "log_0bf8161f6b2383a5",
+        "created_at": "2026-12-17 12:09:33",
+        "updated_at": "2026-12-17 12:09:33"
+    },
+    {
+        "action": "order_created",
+        "user": "logeshwarans159@gmail.com",
+        "details": "Placed Order HIQ-20261217-123A for ₹ 19,999",
+        "ip": "",
+        "id": "log_45ca293b6b2383b3",
+        "created_at": "2026-12-17 12:09:47",
+        "updated_at": "2026-12-17 12:09:47"
+    },
+    {
+        "action": "payment_status_update",
+        "user": "Payment Gateway",
+        "details": "Order HIQ-20261217-123A payment updated to Paid",
+        "ip": "",
+        "id": "log_d24419926b2383b3",
+        "created_at": "2026-12-17 12:09:47",
+        "updated_at": "2026-12-17 12:09:47"
+    },
+    {
+        "action": "order_status_update",
+        "user": "Payment Gateway",
+        "details": "Order HIQ-20261217-123A status changed to Confirmed",
+        "ip": "",
+        "id": "log_5eb8c3716b2383b3",
+        "created_at": "2026-12-17 12:09:47",
+        "updated_at": "2026-12-17 12:09:47"
+    },
+    {
+        "action": "order_created",
+        "user": "logeshwarans159@gmail.com",
+        "details": "Placed Order HIQ-20261217-D4DB for ₹ 21,499",
+        "ip": "",
+        "id": "log_3f2f37936b23843d",
+        "created_at": "2026-12-17 12:12:05",
+        "updated_at": "2026-12-17 12:12:05"
+    },
+    {
+        "action": "payment_status_update",
+        "user": "Payment Gateway",
+        "details": "Order HIQ-20261217-D4DB payment updated to Paid",
+        "ip": "",
+        "id": "log_53a219a86b23843d",
+        "created_at": "2026-12-17 12:12:05",
+        "updated_at": "2026-12-17 12:12:05"
+    },
+    {
+        "action": "order_status_update",
+        "user": "Payment Gateway",
+        "details": "Order HIQ-20261217-D4DB status changed to Confirmed",
+        "ip": "",
+        "id": "log_d3a510e76b23843d",
+        "created_at": "2026-12-17 12:12:05",
+        "updated_at": "2026-12-17 12:12:05"
+    },
+    {
+        "action": "order_created",
+        "user": "logeshwarans159@gmail.com",
+        "details": "Placed Order HIQ-20261217-4A5F for ₹ 21,499",
+        "ip": "",
+        "id": "log_eb00d60f6b238451",
+        "created_at": "2026-12-17 12:12:25",
+        "updated_at": "2026-12-17 12:12:25"
+    },
+    {
+        "action": "payment_status_update",
+        "user": "Payment Gateway",
+        "details": "Order HIQ-20261217-4A5F payment updated to Paid",
+        "ip": "",
+        "id": "log_f8e5d7ce6b238451",
+        "created_at": "2026-12-17 12:12:25",
+        "updated_at": "2026-12-17 12:12:25"
+    },
+    {
+        "action": "order_status_update",
+        "user": "Payment Gateway",
+        "details": "Order HIQ-20261217-4A5F status changed to Confirmed",
+        "ip": "",
+        "id": "log_b43215356b238451",
+        "created_at": "2026-12-17 12:12:25",
+        "updated_at": "2026-12-17 12:12:25"
+    },
+    {
+        "action": "order_created",
+        "user": "logeshwarans159@gmail.com",
+        "details": "Placed Order HIQ-20261217-08F2 for ₹ 20,500",
+        "ip": "",
+        "id": "log_56967d0a6b238511",
+        "created_at": "2026-12-17 12:15:37",
+        "updated_at": "2026-12-17 12:15:37"
+    },
+    {
+        "action": "order_status_update",
+        "user": "System",
+        "details": "Order HIQ-20261217-08F2 status changed to Cancelled",
+        "ip": "",
+        "id": "log_bafc4ed56b238511",
+        "created_at": "2026-12-17 12:15:37",
+        "updated_at": "2026-12-17 12:15:37"
+    },
+    {
+        "action": "order_created",
+        "user": "logeshwarans159@gmail.com",
+        "details": "Placed Order HIQ-20261217-C7C6 for ₹ 20,500",
+        "ip": "",
+        "id": "log_f7d924d96b238511",
+        "created_at": "2026-12-17 12:15:37",
+        "updated_at": "2026-12-17 12:15:37"
+    },
+    {
+        "action": "order_status_update",
+        "user": "System",
+        "details": "Order HIQ-20261217-C7C6 status changed to Cancelled",
+        "ip": "",
+        "id": "log_e05d52b96b238511",
+        "created_at": "2026-12-17 12:15:37",
+        "updated_at": "2026-12-17 12:15:37"
+    },
+    {
+        "action": "order_created",
+        "user": "logeshwarans159@gmail.com",
+        "details": "Placed Order HIQ-20261217-5FC7 for ₹ 20,500",
+        "ip": "",
+        "id": "log_428e9e5f6b2385af",
+        "created_at": "2026-12-17 12:18:15",
+        "updated_at": "2026-12-17 12:18:15"
+    },
+    {
+        "action": "payment_status_update",
+        "user": "Razorpay",
+        "details": "Order HIQ-20261217-5FC7 payment updated to Paid",
+        "ip": "",
+        "id": "log_f873b25b6b238627",
+        "created_at": "2026-12-17 12:20:15",
+        "updated_at": "2026-12-17 12:20:15"
+    },
+    {
+        "action": "order_status_update",
+        "user": "Razorpay",
+        "details": "Order HIQ-20261217-5FC7 status changed to Confirmed",
+        "ip": "",
+        "id": "log_68ecfa6c6b238627",
+        "created_at": "2026-12-17 12:20:15",
+        "updated_at": "2026-12-17 12:20:15"
     }
 ]

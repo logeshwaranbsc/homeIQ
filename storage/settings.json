@@ -72,5 +72,13 @@
     "about_hero_card_footer": "500,000 Cycle Durability • IP65 Weatherproof",
     "video_showcase_enabled": true,
     "brand_video_url": "https://res.cloudinary.com/uep3k36v/video/upload/v1794397919/Untitled_video_gwr_video_mvp.mp4",
-    "story_theme": "dark"
+    "story_theme": "dark",
+    "enable_online_payment": true,
+    "payment_gateway": "razorpay",
+    "payment_mode": "test",
+    "payment_key_id": "rzp_test_UD10HcFRK0G5Y2",
+    "payment_key_secret": "R6nOjvDC9VjmQStijru0DCLu",
+    "payment_webhook_secret": "",
+    "payment_merchant_id": "",
+    "meta_pixel_id": ""
 }

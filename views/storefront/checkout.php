@@ -161,32 +161,47 @@ $primaryAddress = $savedAddresses[0] ?? null;
         </div>
 
         <!-- 3. Payment Method -->
+        <?php
+          $hasOnline = $enableOnline ?? true;
+          $hasCod = $enableCod ?? true;
+          $hasAnyPayment = $hasOnline || $hasCod;
+        ?>
         <div class="card border rounded-3 p-3 p-sm-4 shadow-sm mb-4">
           <h5 class="fw-bold mb-3 border-bottom pb-2"><i class="bi bi-credit-card me-2 text-primary"></i>3. Select Payment Method</h5>
 
-          <div class="d-flex flex-column gap-3">
-            <div class="border rounded p-3 d-flex align-items-start align-items-sm-center gap-3">
-              <input class="form-check-input mt-1 mt-sm-0 flex-shrink-0" type="radio" name="payment_method" id="payOnline" value="online" checked>
-              <label class="form-check-label w-100" for="payOnline">
-                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
-                  <strong>Online Payment (UPI, Credit/Debit Card, NetBanking)</strong>
-                  <span class="badge bg-success small">Instant Confirmation</span>
-                </div>
-                <small class="text-muted d-block mt-1">Pay securely via verified payment gateway with 256-bit encryption.</small>
-              </label>
+          <?php if (!$hasAnyPayment): ?>
+            <div class="alert alert-warning mb-0">
+              No payment methods are currently enabled. Please contact store support.
             </div>
+          <?php else: ?>
+            <div class="d-flex flex-column gap-3">
+              <?php if ($hasOnline): ?>
+                <div class="border rounded p-3 d-flex align-items-start align-items-sm-center gap-3">
+                  <input class="form-check-input mt-1 mt-sm-0 flex-shrink-0" type="radio" name="payment_method" id="payOnline" value="online" checked>
+                  <label class="form-check-label w-100" for="payOnline">
+                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+                      <strong>Online Payment (UPI, Credit/Debit Card, NetBanking)</strong>
+                      <span class="badge bg-success small">Instant Confirmation</span>
+                    </div>
+                    <small class="text-muted d-block mt-1">Pay securely via verified payment gateway with 256-bit encryption.</small>
+                  </label>
+                </div>
+              <?php endif; ?>
 
-            <div class="border rounded p-3 d-flex align-items-start align-items-sm-center gap-3">
-              <input class="form-check-input mt-1 mt-sm-0 flex-shrink-0" type="radio" name="payment_method" id="payCod" value="cod">
-              <label class="form-check-label w-100" for="payCod">
-                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
-                  <strong>Cash on Delivery (COD)</strong>
-                  <span class="badge bg-light text-dark border small">Pay at Doorstep</span>
+              <?php if ($hasCod): ?>
+                <div class="border rounded p-3 d-flex align-items-start align-items-sm-center gap-3">
+                  <input class="form-check-input mt-1 mt-sm-0 flex-shrink-0" type="radio" name="payment_method" id="payCod" value="cod" <?= !$hasOnline ? 'checked' : '' ?>>
+                  <label class="form-check-label w-100" for="payCod">
+                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+                      <strong>Cash on Delivery (COD)</strong>
+                      <span class="badge bg-light text-dark border small">Pay at Doorstep</span>
+                    </div>
+                    <small class="text-muted d-block mt-1">Pay when your HOMEIQ digital smart lock is delivered to your address.</small>
+                  </label>
                 </div>
-                <small class="text-muted d-block mt-1">Pay when your HOMEIQ digital smart lock is delivered to your address.</small>
-              </label>
+              <?php endif; ?>
             </div>
-          </div>
+          <?php endif; ?>
         </div>
       </div>
 
@@ -239,7 +254,7 @@ $primaryAddress = $savedAddresses[0] ?? null;
             <span class="fs-4 fw-extrabold text-dark"><?= format_price($cart['grand_total']) ?></span>
           </div>
 
-          <button type="submit" class="btn btn-hiq-accent w-100 py-3 fw-bold fs-6">
+          <button type="submit" class="btn btn-hiq-accent w-100 py-3 fw-bold fs-6" <?= !$hasAnyPayment ? 'disabled' : '' ?>>
             <i class="bi bi-shield-lock me-2"></i> Confirm & Place Order
           </button>
 

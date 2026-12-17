@@ -7,7 +7,7 @@
         "category_slug": "smart-locks",
         "price": 24999,
         "sale_price": 19999,
-        "stock": 5,
+        "stock": 4,
         "color": "Black",
         "lock_type": "Mortise Lock",
         "dimensions": "40 × 17 × 9 cm",
@@ -75,7 +75,7 @@
         },
         "id": "prod_531f9c426ae32633",
         "created_at": "2026-10-29 16:25:47",
-        "updated_at": "2026-11-28 11:04:15",
+        "updated_at": "2026-12-17 12:09:47",
         "gallery_images": []
     },
     {
@@ -86,7 +86,7 @@
         "category_slug": "smart-locks",
         "price": 18999,
         "sale_price": 14499,
-        "stock": 25,
+        "stock": 23,
         "color": "Space Grey",
         "lock_type": "Mortise Lock",
         "dimensions": "38 × 15 × 8 cm",
@@ -139,7 +139,7 @@
         },
         "id": "prod_bb4515f86ae32633",
         "created_at": "2026-10-29 16:25:47",
-        "updated_at": "2026-11-14 13:02:31",
+        "updated_at": "2026-12-17 12:09:33",
         "gallery_images": [],
         "is_bestseller": true
     },
@@ -215,7 +215,7 @@
         "category_slug": "smart-locks",
         "price": 27499,
         "sale_price": 21499,
-        "stock": 14,
+        "stock": 12,
         "color": "Black",
         "lock_type": "Push-Pull Mortise",
         "dimensions": "42 × 18 × 9 cm",
@@ -266,7 +266,7 @@
         },
         "id": "prod_ca1280556ae32633",
         "created_at": "2026-10-29 16:25:47",
-        "updated_at": "2026-11-14 13:02:31",
+        "updated_at": "2026-12-17 12:12:25",
         "is_bestseller": true,
         "gallery_images": []
     },
@@ -278,7 +278,7 @@
         "category_slug": "smart-locks",
         "price": 22500,
         "sale_price": 20500,
-        "stock": 10,
+        "stock": 9,
         "short_description": "Sleek keyless digital door lock with fingerprint access, numeric PIN keypad, and heavy-duty mortise.",
         "full_description": "The HOMEIQ Fingerprint & PIN Digital Smart Door Lock combines modern access control with a minimalist design. Its sleek black exterior features a fingerprint sensor and numeric keypad, providing convenient keyless entry for compatible doors. Designed for contemporary homes and selected residential spaces, this digital lock brings together a clean appearance and everyday usability. Confirm supported access methods, door compatibility and installation requirements for the exact model before purchase.",
         "features": [
@@ -336,7 +336,7 @@
         ],
         "id": "prod_de7637126ae8606e",
         "created_at": "2026-11-02 15:35:34",
-        "updated_at": "2026-11-14 13:02:31",
+        "updated_at": "2026-12-17 12:18:15",
         "is_bestseller": false
     }
 ]
